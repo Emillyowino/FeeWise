@@ -1,0 +1,11 @@
+<!-- The configuration of the entire Maven project -->
+<project>
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>io.github.emillyowino</groupId>
+    <artifactId>feewise</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <properties>
+        <maven.compiler.release>21</maven.compiler.release> <!--TARGET JAVA 21 WHEN COMPILING-->
+        <maven.compiler.release>UFT-8</maven.compiler.release>
+    </properties>
+</project>
