@@ -1,0 +1,14 @@
+# Java compiled files
+*.class
+
+# Maven build output
+target/
+
+# IDE settings
+.vscode/
+.idea/
+*.iml
+
+# Sensitive information
+.env
+private/
