@@ -6,6 +6,15 @@
     <version>1.0-SNAPSHOT</version>
     <properties>
         <maven.compiler.release>21</maven.compiler.release> <!--TARGET JAVA 21 WHEN COMPILING-->
-        <maven.compiler.release>UFT-8</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>5.13.4</version>
+            <scope>test</scope>
+        </dependency>
+</dependencies>
 </project>
