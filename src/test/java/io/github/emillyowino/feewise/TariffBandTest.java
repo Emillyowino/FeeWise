@@ -4,7 +4,6 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import static org.junit.jupiter.api.Assertions.*;
 
-import org.junit.jupiter.api.Test;
 
 
 public class TariffBandTest {
@@ -23,7 +22,6 @@ public class TariffBandTest {
         assertEquals(expected, tariffBand.contains(amount));
     } 
 
-    private TariffBand tariffBand1;
     @ParameterizedTest
     @CsvSource({
         ", 101, 500, 7",
@@ -33,7 +31,7 @@ public class TariffBandTest {
     })
     void shouldRejectInvalidArguments(TransactionType type, int min, int max, int fee) {
         assertThrows(IllegalArgumentException.class, () -> {
-            tariffBand1 = new TariffBand(type, min, max, fee);
+            new TariffBand(type, min, max, fee);
         });
     }
 
