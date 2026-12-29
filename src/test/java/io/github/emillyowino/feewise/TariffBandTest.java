@@ -10,6 +10,7 @@ public class TariffBandTest {
     private final TariffBand tariffBand = new TariffBand(TransactionType.SEND_MONEY, 101, 500, 7);
 
     @ParameterizedTest
+    // Amount, Expected boolean
     @CsvSource({
         "101, true",
         "500, true",
@@ -23,6 +24,7 @@ public class TariffBandTest {
     } 
 
     @ParameterizedTest
+    // Transaction type, Min amount, Max amount, Fee
     @CsvSource({
         ", 101, 500, 7",
         "SEND_MONEY, -1, 500, 7",

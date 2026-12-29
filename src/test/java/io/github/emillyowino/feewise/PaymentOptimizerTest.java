@@ -5,6 +5,7 @@ import java.util.Map;
 
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -101,5 +102,20 @@ public class PaymentOptimizerTest {
         assertEquals(expected, optimizer.calculateMinimumCost()); // Expected cost equals the calculated minimum cost
         assertEquals(expected, combinedCosts); // Expected cost equals the reconstructed combined cost
     } 
+
+    // Compares both implementations (ORIGINAL optimizer and OPTIMIZED optimizer versions)
+    @Test
+    void shouldMatchBaselineOptimizer() {
+        int[] effortArray = new int[] {0, 1, 3, 10};
+        for (int amount = 0; amount <= 1000; amount++) { 
+            for (int transfer = 1; transfer <= 5; transfer++) { 
+                for (int effort : effortArray) {
+                    BaselinePaymentOptimizer baselineOptimizer = new BaselinePaymentOptimizer(calculator, amount, transfer, effort);
+                    PaymentOptimizer paymentOptimizer = new PaymentOptimizer(calculator, amount, transfer, effort);
+                    assertEquals(baselineOptimizer.calculateMinimumCost(), paymentOptimizer.calculateMinimumCost(), "Baseline optimizer not equal to Payment optimizer for amount:" + amount + " , maximum transfers: " + transfer + " , effort cost: " + effort);
+                }
+            }
+        }
+    }
 
 }
