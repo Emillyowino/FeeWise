@@ -1,3 +1,5 @@
+// Optimized production algorithm
+
 package io.github.emillyowino.feewise;
 
 import java.util.ArrayList;
@@ -10,8 +12,9 @@ public class PaymentOptimizer {
     private final int[][] dpArray;
     private final int[][] choice; // to backtrack so as to reconstruct transfers 
     private boolean computed; // tracking if PaymentOptimizer() (DP) has been computed before running reconstructPlan()
+    private final List<TariffBand> tariffBands; 
 
-    public PaymentOptimizer(FeeCalculator calculator, int amount, int maximumTransfers, int effortCost) {
+    public PaymentOptimizer(FeeCalculator calculator, int amount, int maximumTransfers, int effortCost) { // we create this once per optimization request 
         if (amount < 0) throw new IllegalArgumentException("Amount cannot be negative");
         if (maximumTransfers < 1) throw new IllegalArgumentException("Maximum transfers must be at least 1");
         if (effortCost < 0) throw new IllegalArgumentException("Effort cost cannot be negative");
@@ -23,6 +26,7 @@ public class PaymentOptimizer {
         this.dpArray = new int[amount + 1][maximumTransfers + 1];
         this.choice = new int[amount + 1][maximumTransfers + 1];
         this.computed = false;
+        this.tariffBands = calculator.getTariffBands(TransactionType.SEND_MONEY);
 
         for (int i = 1; i < amount + 1; i++) {
             dpArray[i][0] = Integer.MAX_VALUE; // (CASE: Impossible - can't send a given amount )
@@ -45,8 +49,10 @@ public class PaymentOptimizer {
             for (int i = 1; i < amount + 1; i++) {
                 int min = dpArray[i][1];
                 choice[i][k] = i;
-                for (int j = 1; j < i; j++) {
-                    int feePlus = dpArray[j][1] + dpArray[i - j][k - 1] + effortCost;
+                for (TariffBand band : tariffBands) {
+                    if (band.getMin() >= i) break; // eliminating impossible bands - too large for a split
+                    int j = Math.min(i - 1, band.getMax()); // selecting the optimal candidate within each band - to minimize the remaining amount 
+                    int feePlus = band.getFee() + dpArray[i - j][k - 1] + effortCost;
                     if (min > feePlus) { // Updating min & the corresponding first transfer amount
                         min = feePlus;
                         choice[i][k] = j;

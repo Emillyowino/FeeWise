@@ -1,4 +1,5 @@
 // Defines the pricing rule for a particular transaction type
+// Determines whether an amount belongs to a range
 
 package io.github.emillyowino.feewise;
 

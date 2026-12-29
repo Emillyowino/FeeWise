@@ -1,4 +1,6 @@
 // Opens the CSV, converts each line into a TarrifBand Object
+//It loads and validates the tarrif data
+
 package io.github.emillyowino.feewise;
 
 import java.util.List;
@@ -13,8 +15,8 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 
-public class TariffLoader {
-
+public class TariffLoader { // we create the TariffLoader once at startup
+    // we create the Tarriff map once at startup 
     public Map<TransactionType, List<TariffBand>> load(String filename) throws IOException {
         InputStream input = TariffLoader.class.getResourceAsStream("/tariffs/" + filename);
         if (input == null) throw new IOException("CSV File " + filename + " doesn't exist");
@@ -41,7 +43,7 @@ public class TariffLoader {
             }
         }
         for (List<TariffBand> bands : map.values()) {
-            // sorting tarrifbands
+            // sorting tariffBands
             bands.sort(Comparator.comparingInt(TariffBand::getMin));
             for (int i = 0; i < bands.size() - 1; i++) {
                 // checking overlapping bands

@@ -1,16 +1,17 @@
+// Determines the applicable fee or rejects unsupported amounts
+
 package io.github.emillyowino.feewise;
 
 import java.util.List;
 import java.util.Map;
 
-public class FeeCalculator {
+public class FeeCalculator { // we create the FeeCalculator once at startup 
     private final Map<TransactionType, List<TariffBand>> tariffMap;
     
     public FeeCalculator(Map<TransactionType, List<TariffBand>> tariffMap) {
-        if (tariffMap == null) throw new NullPointerException("Tarrif Map not initialized");
+        if (tariffMap == null) throw new NullPointerException("Tariff Map not initialized");
         if (tariffMap.isEmpty()) throw new IllegalArgumentException("Tariff map cannot be null or empty");
         this.tariffMap = tariffMap;
-
     }
 
     public int calculateFee(TransactionType transaction, int amount) {
@@ -21,9 +22,8 @@ public class FeeCalculator {
         // Using binary search to find the tariffBand for a specific amount the user enters
         int hi = list.size() - 1;
         int lo = 0;
-        int mid;
         while (lo <= hi) {
-            mid = lo + (hi - lo) / 2;
+            int mid = lo + (hi - lo) / 2;
             TariffBand midBand = list.get(mid);
             if (midBand.contains(amount)) {
                 return midBand.getFee();
@@ -35,5 +35,11 @@ public class FeeCalculator {
         }
 
         throw new IllegalArgumentException("Invalid request for the transaction " + transaction + " for the amount " + amount);        
+    }
+
+    public List<TariffBand> getTariffBands(TransactionType transaction) {
+        List<TariffBand> tariffBands = tariffMap.get(transaction);
+        if (tariffBands == null) throw new IllegalArgumentException("Unsupported transaction type");
+        return List.copyOf(tariffBands);
     }
 }
