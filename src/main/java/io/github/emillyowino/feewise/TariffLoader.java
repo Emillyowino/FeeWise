@@ -23,7 +23,7 @@ public class TariffLoader { // we create the TariffLoader once at startup
         InputStreamReader reader = new InputStreamReader(input, StandardCharsets.UTF_8);
         Map<TransactionType, List<TariffBand>> map = new HashMap<>();  
         try (BufferedReader br = new BufferedReader(reader)) {
-            br.readLine();
+            br.readLine(); // consuming the header of the CSV
             String readLine = br.readLine();
             while (readLine != null) {
                 if (readLine.isBlank()) {

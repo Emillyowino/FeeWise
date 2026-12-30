@@ -8,13 +8,19 @@ import java.util.Scanner;
 import java.io.IOException;
 
 public class Main{
+    // main() : Initializes the application and the display menu
     public static void main(String[] args) throws IOException {  
         final TariffLoader loader = new TariffLoader();
         Map<TransactionType, List<TariffBand>> tariffMap = loader.load("safaricom.csv");
         final FeeCalculator calculator = new FeeCalculator(tariffMap);
         Scanner scanner = new Scanner(System.in);
         System.out.println("Welcome to FeeWise");
+        analyzeSinglePayment(scanner, calculator);
+        scanner.close();
+    }
 
+    // analyzeSinglePayment() : interactive optimizer
+    private static void analyzeSinglePayment(Scanner scanner, FeeCalculator calculator) {
         // Reading transaction type 
         TransactionType transaction;
         while (true) {
@@ -94,9 +100,9 @@ public class Main{
             System.out.println("\nSimulation only. No transactions have been executed.");
             System.out.println("====================================");
         }      
-        scanner.close();
     }
 
+    // Input validation helper function
     private static int readInteger(Scanner scanner, String prompt, int minimum, int maximum) {
         int value = 0;
         while (true) {
@@ -113,4 +119,10 @@ public class Main{
             }
         }
     }
+
+    // Loads transaction CSV and generate reports
+    private static void analyzeMonthlyTransactions() {
+
+    }
+
 }

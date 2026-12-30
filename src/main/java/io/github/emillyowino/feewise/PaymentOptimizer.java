@@ -23,7 +23,7 @@ public class PaymentOptimizer {
         this.amount = amount;
         this.maximumTransfers = maximumTransfers;
         this.effortCost = effortCost;
-        this.dpArray = new int[amount + 1][maximumTransfers + 1];
+        this.dpArray = new int[amount + 1][maximumTransfers + 1]; // we create the matrices once per optimizer object
         this.choice = new int[amount + 1][maximumTransfers + 1];
         this.computed = false;
         this.tariffBands = calculator.getTariffBands(TransactionType.SEND_MONEY);

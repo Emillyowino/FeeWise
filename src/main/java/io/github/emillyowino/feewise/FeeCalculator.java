@@ -1,5 +1,5 @@
 // Determines the applicable fee or rejects unsupported amounts
-
+// Fee calculator determines whether a transaction is supported by the tariff data and calculate its fee
 package io.github.emillyowino.feewise;
 
 import java.util.List;
