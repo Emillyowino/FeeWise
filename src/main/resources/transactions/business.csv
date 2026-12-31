@@ -1,0 +1,192 @@
+date,recipient,transactionType,amount
+2026-09-01,Fresh produce supplier,SEND_MONEY,2600
+2026-09-01,Cash agent,WITHDRAW_AGENT,2500
+2026-09-02,Fresh produce supplier,SEND_MONEY,2550
+2026-09-02,Stall rent,SEND_MONEY,8500
+2026-09-03,Fresh produce supplier,SEND_MONEY,2550
+2026-09-03,Delivery rider,SEND_MONEY,500
+2026-09-03,Packaging store,BUY_GOODS,1100
+2026-09-04,Fresh produce supplier,SEND_MONEY,1100
+2026-09-05,Fresh produce supplier,SEND_MONEY,1100
+2026-09-05,Delivery rider,SEND_MONEY,250
+2026-09-05,Shop assistant,SEND_MONEY,3000
+2026-09-07,Fresh produce supplier,SEND_MONEY,2100
+2026-09-07,Delivery rider,SEND_MONEY,300
+2026-09-07,Packaging store,BUY_GOODS,550
+2026-09-08,Fresh produce supplier,SEND_MONEY,3100
+2026-09-08,Delivery rider,SEND_MONEY,500
+2026-09-08,Cash agent,WITHDRAW_AGENT,1500
+2026-09-09,Fresh produce supplier,SEND_MONEY,800
+2026-09-09,Delivery rider,SEND_MONEY,150
+2026-09-10,Fresh produce supplier,SEND_MONEY,3100
+2026-09-10,Delivery rider,SEND_MONEY,180
+2026-09-10,Packaging store,BUY_GOODS,1100
+2026-09-11,Fresh produce supplier,SEND_MONEY,3100
+2026-09-11,Delivery rider,SEND_MONEY,180
+2026-09-12,Fresh produce supplier,SEND_MONEY,2550
+2026-09-12,Shop assistant,SEND_MONEY,3000
+2026-09-14,Fresh produce supplier,SEND_MONEY,800
+2026-09-14,Delivery rider,SEND_MONEY,350
+2026-09-14,Packaging store,BUY_GOODS,1100
+2026-09-15,Fresh produce supplier,SEND_MONEY,1100
+2026-09-15,Delivery rider,SEND_MONEY,500
+2026-09-15,Cash agent,WITHDRAW_AGENT,3000
+2026-09-16,Fresh produce supplier,SEND_MONEY,1100
+2026-09-16,Delivery rider,SEND_MONEY,500
+2026-09-17,Fresh produce supplier,SEND_MONEY,1100
+2026-09-17,Packaging store,BUY_GOODS,700
+2026-09-18,Fresh produce supplier,SEND_MONEY,800
+2026-09-18,Delivery rider,SEND_MONEY,180
+2026-09-19,Fresh produce supplier,SEND_MONEY,800
+2026-09-19,Delivery rider,SEND_MONEY,250
+2026-09-19,Shop assistant,SEND_MONEY,3500
+2026-09-21,Fresh produce supplier,SEND_MONEY,2550
+2026-09-21,Delivery rider,SEND_MONEY,180
+2026-09-21,Packaging store,BUY_GOODS,550
+2026-09-22,Fresh produce supplier,SEND_MONEY,2550
+2026-09-22,Cash agent,WITHDRAW_AGENT,1500
+2026-09-23,Fresh produce supplier,SEND_MONEY,2100
+2026-09-23,Delivery rider,SEND_MONEY,180
+2026-09-24,Fresh produce supplier,SEND_MONEY,1050
+2026-09-24,Delivery rider,SEND_MONEY,250
+2026-09-24,Packaging store,BUY_GOODS,1100
+2026-09-25,Fresh produce supplier,SEND_MONEY,2600
+2026-09-25,Delivery rider,SEND_MONEY,300
+2026-09-26,Fresh produce supplier,SEND_MONEY,1550
+2026-09-26,Delivery rider,SEND_MONEY,180
+2026-09-26,Shop assistant,SEND_MONEY,3500
+2026-09-28,Fresh produce supplier,SEND_MONEY,1100
+2026-09-28,Delivery rider,SEND_MONEY,300
+2026-09-28,Packaging store,BUY_GOODS,700
+2026-09-29,Fresh produce supplier,SEND_MONEY,1100
+2026-09-29,Cash agent,WITHDRAW_AGENT,1500
+2026-09-30,Fresh produce supplier,SEND_MONEY,2600
+2026-09-30,Delivery rider,SEND_MONEY,180
+2026-10-01,Fresh produce supplier,SEND_MONEY,2100
+2026-10-01,Delivery rider,SEND_MONEY,500
+2026-10-01,Packaging store,BUY_GOODS,700
+2026-10-02,Fresh produce supplier,SEND_MONEY,1550
+2026-10-02,Stall rent,SEND_MONEY,8500
+2026-10-03,Fresh produce supplier,SEND_MONEY,2550
+2026-10-03,Delivery rider,SEND_MONEY,300
+2026-10-03,Shop assistant,SEND_MONEY,2500
+2026-10-05,Fresh produce supplier,SEND_MONEY,800
+2026-10-05,Delivery rider,SEND_MONEY,250
+2026-10-05,Packaging store,BUY_GOODS,700
+2026-10-06,Fresh produce supplier,SEND_MONEY,1050
+2026-10-06,Delivery rider,SEND_MONEY,150
+2026-10-06,Cash agent,WITHDRAW_AGENT,1500
+2026-10-07,Fresh produce supplier,SEND_MONEY,2600
+2026-10-07,Delivery rider,SEND_MONEY,300
+2026-10-08,Fresh produce supplier,SEND_MONEY,2100
+2026-10-08,Delivery rider,SEND_MONEY,300
+2026-10-08,Packaging store,BUY_GOODS,1100
+2026-10-09,Fresh produce supplier,SEND_MONEY,2100
+2026-10-09,Delivery rider,SEND_MONEY,350
+2026-10-10,Fresh produce supplier,SEND_MONEY,1550
+2026-10-10,Delivery rider,SEND_MONEY,300
+2026-10-10,Shop assistant,SEND_MONEY,3500
+2026-10-12,Fresh produce supplier,SEND_MONEY,3100
+2026-10-12,Delivery rider,SEND_MONEY,350
+2026-10-12,Packaging store,BUY_GOODS,1100
+2026-10-13,Fresh produce supplier,SEND_MONEY,1050
+2026-10-13,Delivery rider,SEND_MONEY,350
+2026-10-13,Cash agent,WITHDRAW_AGENT,2500
+2026-10-14,Fresh produce supplier,SEND_MONEY,2100
+2026-10-15,Fresh produce supplier,SEND_MONEY,2600
+2026-10-15,Delivery rider,SEND_MONEY,150
+2026-10-15,Packaging store,BUY_GOODS,700
+2026-10-16,Fresh produce supplier,SEND_MONEY,2100
+2026-10-17,Fresh produce supplier,SEND_MONEY,800
+2026-10-17,Delivery rider,SEND_MONEY,250
+2026-10-17,Shop assistant,SEND_MONEY,3000
+2026-10-19,Fresh produce supplier,SEND_MONEY,2600
+2026-10-19,Packaging store,BUY_GOODS,550
+2026-10-20,Fresh produce supplier,SEND_MONEY,2600
+2026-10-20,Delivery rider,SEND_MONEY,300
+2026-10-20,Cash agent,WITHDRAW_AGENT,1500
+2026-10-21,Fresh produce supplier,SEND_MONEY,1050
+2026-10-22,Fresh produce supplier,SEND_MONEY,1100
+2026-10-22,Packaging store,BUY_GOODS,550
+2026-10-23,Fresh produce supplier,SEND_MONEY,1100
+2026-10-24,Fresh produce supplier,SEND_MONEY,2550
+2026-10-24,Shop assistant,SEND_MONEY,3000
+2026-10-26,Fresh produce supplier,SEND_MONEY,2100
+2026-10-26,Delivery rider,SEND_MONEY,300
+2026-10-26,Packaging store,BUY_GOODS,700
+2026-10-27,Fresh produce supplier,SEND_MONEY,2550
+2026-10-27,Delivery rider,SEND_MONEY,250
+2026-10-27,Cash agent,WITHDRAW_AGENT,3000
+2026-10-28,Fresh produce supplier,SEND_MONEY,2100
+2026-10-28,Delivery rider,SEND_MONEY,350
+2026-10-29,Fresh produce supplier,SEND_MONEY,2550
+2026-10-29,Delivery rider,SEND_MONEY,300
+2026-10-29,Packaging store,BUY_GOODS,700
+2026-10-30,Fresh produce supplier,SEND_MONEY,2600
+2026-10-30,Delivery rider,SEND_MONEY,180
+2026-10-31,Fresh produce supplier,SEND_MONEY,1550
+2026-10-31,Delivery rider,SEND_MONEY,180
+2026-10-31,Shop assistant,SEND_MONEY,2500
+2026-11-02,Fresh produce supplier,SEND_MONEY,2600
+2026-11-02,Packaging store,BUY_GOODS,1100
+2026-11-02,Stall rent,SEND_MONEY,8500
+2026-11-03,Fresh produce supplier,SEND_MONEY,1100
+2026-11-03,Delivery rider,SEND_MONEY,500
+2026-11-03,Cash agent,WITHDRAW_AGENT,3000
+2026-11-04,Fresh produce supplier,SEND_MONEY,1050
+2026-11-04,Delivery rider,SEND_MONEY,350
+2026-11-05,Fresh produce supplier,SEND_MONEY,2100
+2026-11-05,Delivery rider,SEND_MONEY,500
+2026-11-05,Packaging store,BUY_GOODS,550
+2026-11-06,Fresh produce supplier,SEND_MONEY,1050
+2026-11-07,Fresh produce supplier,SEND_MONEY,1100
+2026-11-07,Delivery rider,SEND_MONEY,300
+2026-11-07,Shop assistant,SEND_MONEY,2500
+2026-11-09,Fresh produce supplier,SEND_MONEY,2600
+2026-11-09,Delivery rider,SEND_MONEY,500
+2026-11-09,Packaging store,BUY_GOODS,700
+2026-11-10,Fresh produce supplier,SEND_MONEY,2550
+2026-11-10,Delivery rider,SEND_MONEY,350
+2026-11-10,Cash agent,WITHDRAW_AGENT,3000
+2026-11-11,Fresh produce supplier,SEND_MONEY,2600
+2026-11-11,Delivery rider,SEND_MONEY,150
+2026-11-12,Fresh produce supplier,SEND_MONEY,2600
+2026-11-12,Delivery rider,SEND_MONEY,500
+2026-11-12,Packaging store,BUY_GOODS,550
+2026-11-13,Fresh produce supplier,SEND_MONEY,1050
+2026-11-13,Delivery rider,SEND_MONEY,250
+2026-11-14,Fresh produce supplier,SEND_MONEY,1100
+2026-11-14,Delivery rider,SEND_MONEY,150
+2026-11-14,Shop assistant,SEND_MONEY,2500
+2026-11-16,Fresh produce supplier,SEND_MONEY,2100
+2026-11-16,Packaging store,BUY_GOODS,550
+2026-11-17,Fresh produce supplier,SEND_MONEY,2600
+2026-11-17,Delivery rider,SEND_MONEY,500
+2026-11-17,Cash agent,WITHDRAW_AGENT,3000
+2026-11-18,Fresh produce supplier,SEND_MONEY,1550
+2026-11-18,Delivery rider,SEND_MONEY,250
+2026-11-19,Fresh produce supplier,SEND_MONEY,2100
+2026-11-19,Delivery rider,SEND_MONEY,300
+2026-11-19,Packaging store,BUY_GOODS,700
+2026-11-20,Fresh produce supplier,SEND_MONEY,2100
+2026-11-20,Delivery rider,SEND_MONEY,180
+2026-11-21,Fresh produce supplier,SEND_MONEY,800
+2026-11-21,Delivery rider,SEND_MONEY,180
+2026-11-21,Shop assistant,SEND_MONEY,3000
+2026-11-23,Fresh produce supplier,SEND_MONEY,1050
+2026-11-23,Delivery rider,SEND_MONEY,180
+2026-11-23,Packaging store,BUY_GOODS,550
+2026-11-24,Fresh produce supplier,SEND_MONEY,2550
+2026-11-24,Delivery rider,SEND_MONEY,500
+2026-11-24,Cash agent,WITHDRAW_AGENT,1500
+2026-11-25,Fresh produce supplier,SEND_MONEY,2550
+2026-11-25,Delivery rider,SEND_MONEY,350
+2026-11-26,Fresh produce supplier,SEND_MONEY,800
+2026-11-26,Delivery rider,SEND_MONEY,350
+2026-11-26,Packaging store,BUY_GOODS,1100
+2026-11-27,Fresh produce supplier,SEND_MONEY,2600
+2026-11-28,Fresh produce supplier,SEND_MONEY,2550
+2026-11-28,Delivery rider,SEND_MONEY,180
+2026-11-28,Shop assistant,SEND_MONEY,2500
+2026-11-30,Fresh produce supplier,SEND_MONEY,800
+2026-11-30,Packaging store,BUY_GOODS,700
