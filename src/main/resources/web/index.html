@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FeeWise · Fee simulator</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+<header><div class="wrap"><b class="logo"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#104f42"/><path d="M8 10h16M8 16h11M8 22h6" stroke="#cbff91" stroke-width="4"/></svg>FeeWise</b><span class="tag">Simulation only</span></div></header>
+<main class="wrap">
+  <h1>Fee overview</h1>
+  <p>Compare estimated fees across a synthetic payment history, then try a payment of your own.</p>
+  <form id="controls">
+    <label>Spending profile<select id="profile"><option value="student">University student</option><option value="business">Small business owner</option><option value="professional">Salaried professional</option></select></label>
+    <label>Max transfers per payment<input id="limit" type="number" min="1" max="10" value="3" required></label>
+    <label>Effort per extra transfer (KES)<input id="effort" type="number" min="0" max="1000" value="3" required></label>
+    <button>Update estimates</button>
+  </form>
+  <p class="hint">Effort is the value you assign to the time each extra transfer takes. It affects the plan and net benefit, but never comes out of your wallet.</p>
+  <div id="report" aria-live="polite"></div>
+  <div class="grid">
+    <section>
+      <h2>Monthly fees</h2>
+      <div class="legend"><span>Original</span><span>Optimized</span></div>
+      <div id="chart"></div>
+    </section>
+    <section>
+      <h2>Payment planner</h2>
+      <p>Simulate a single Send Money payment.</p>
+      <form id="planner">
+        <label>Amount (KES)<input id="amount" type="number" min="1" max="250000" value="250" required></label>
+        <button>Plan payment</button>
+      </form>
+      <div id="plan" aria-live="polite"></div>
+    </section>
+  </div>
+  <div id="details"></div>
+  <footer>FeeWise uses sample transactions and a bundled tariff table. Only Send Money payments are optimized. No money is transferred.</footer>
+</main>
+</body>
+</html>
