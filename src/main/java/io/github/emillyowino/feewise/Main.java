@@ -91,8 +91,8 @@ public class Main{
             PaymentOptimizer paymentOptimizer = new PaymentOptimizer(calculator, amount, maximumTransfers, effortCost);
             // Calculate and display results
             // SIMULATED PLAN
-            int combinedCost = paymentOptimizer.calculateMinimumCost();
-            List<Integer> transfers = paymentOptimizer.reconstructPlan(); // payment breakdown
+            int combinedCost = paymentOptimizer.calculateMinimumCost(amount);
+            List<Integer> transfers = paymentOptimizer.reconstructPlan(amount); // payment breakdown
             int numberOfTransfers = transfers.size();
             int totalEffortCost = (Math.max(0, numberOfTransfers - 1) * effortCost);
             int transactionFees = combinedCost -  totalEffortCost;

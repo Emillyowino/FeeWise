@@ -41,16 +41,16 @@ public class BaselinePaymentOptimizer {
         // i - j = remaining amount  
         // k  - 1 = remaining transfer allowance
 
-        // recurring min from j = 1 to j = i - 1
+        // recurring min from j = 1 to j = i - 1 - IN OPTIMIZED VERSION goes with number of bands
 
         for (int k = 2; k < maximumTransfers + 1; k++) {
             for (int i = 1; i < amount + 1; i++) {
                 int min = dpArray[i][1];
                 choice[i][k] = i;
                 for (int j = 1; j < i; j++) {
-                    int feePlus = dpArray[j][1] + dpArray[i - j][k - 1] + effortCost;
+                    long feePlus = (long) dpArray[j][1] + dpArray[i - j][k - 1] + effortCost; // Integer overflow protection
                     if (min > feePlus) { // Updating min & the corresponding first transfer amount
-                        min = feePlus;
+                        min = (int) feePlus;
                         choice[i][k] = j;
                     }
                 }

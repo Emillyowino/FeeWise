@@ -40,11 +40,12 @@ public class PaymentOptimizerTest {
         "500, 5, 0, 0",
         "500, 5, 3, 7",
         "501, 2, 3, 10", // Crossing a tariff boundary
-        "1000, 1, 0, 13" // Maximum supported test amount
+        "1000, 1, 0, 13", // Maximum supported test amount
+        "250, 3, 2147483647, 7" // testing if we prevent Integer overflow when optimizing
     })
     void shouldOptimizeCorrectFee(int amount, int maximumTransfers, int effortCost, int expected) {
         PaymentOptimizer optimizer = new PaymentOptimizer(calculator, amount, maximumTransfers, effortCost);
-        assertEquals(expected, optimizer.calculateMinimumCost());
+        assertEquals(expected, optimizer.calculateMinimumCost(amount));
     } 
 
     @ParameterizedTest
@@ -81,7 +82,7 @@ public class PaymentOptimizerTest {
     })
     void shouldReconstructCorrectTransfers(int amount, int maximumTransfers, int effortCost, int expected) {
         PaymentOptimizer optimizer = new PaymentOptimizer(calculator, amount, maximumTransfers, effortCost);
-        List<Integer> list = optimizer.reconstructPlan();
+        List<Integer> list = optimizer.reconstructPlan(amount);
         int sumOfTransfers = 0;
         int numberOfTransfers = list.size();
 
@@ -99,7 +100,7 @@ public class PaymentOptimizerTest {
 
         assertTrue(numberOfTransfers <= maximumTransfers); // Number of transfers is at most K
         assertEquals(amount, sumOfTransfers); // Sum of transfers == Original amount
-        assertEquals(expected, optimizer.calculateMinimumCost()); // Expected cost equals the calculated minimum cost
+        assertEquals(expected, optimizer.calculateMinimumCost(amount)); // Expected cost equals the calculated minimum cost
         assertEquals(expected, combinedCosts); // Expected cost equals the reconstructed combined cost
     } 
 
@@ -112,10 +113,44 @@ public class PaymentOptimizerTest {
                 for (int effort : effortArray) {
                     BaselinePaymentOptimizer baselineOptimizer = new BaselinePaymentOptimizer(calculator, amount, maxTransfers, effort);
                     PaymentOptimizer paymentOptimizer = new PaymentOptimizer(calculator, amount, maxTransfers, effort);
-                    assertEquals(baselineOptimizer.calculateMinimumCost(), paymentOptimizer.calculateMinimumCost(), "Baseline optimizer not equal to Payment optimizer for amount:" + amount + " , maximum transfers: " + maxTransfers + " , effort cost: " + effort);
+                    assertEquals(baselineOptimizer.calculateMinimumCost(), paymentOptimizer.calculateMinimumCost(amount), "Baseline optimizer not equal to Payment optimizer for amount:" + amount + " , maximum transfers: " + maxTransfers + " , effort cost: " + effort);
                 }
             }
         }
+    }
+
+    // Testing DP reuse (verifying that a single optimizer produces correct results when queried for different amounts in an arbitrary order)
+    private final PaymentOptimizer paymentOptimizer = new PaymentOptimizer(calculator, 500, 3, 3);
+    @Test
+    void shouldReuseOptimizerAcrossDifferentAmounts() {
+        assertEquals(3, paymentOptimizer.calculateMinimumCost(150));
+        assertEquals(7, paymentOptimizer.calculateMinimumCost(500));
+        assertEquals(6, paymentOptimizer.calculateMinimumCost(250));
+        List<Integer> transfers = paymentOptimizer.reconstructPlan(250);
+        int sumOfTransfers = 0;
+        for (Integer transfer : transfers) {
+            sumOfTransfers += transfer;
+        }
+        assertEquals(250, sumOfTransfers);
+        assertEquals(0, paymentOptimizer.calculateMinimumCost(100));
+        assertEquals(0, paymentOptimizer.calculateMinimumCost(0));
+        assertEquals(3, paymentOptimizer.calculateMinimumCost(150));
+    }
+
+    @Test
+    void shouldRejectNegativeRequestedAmount() {
+        paymentOptimizer.calculateMinimumCost(150);
+        assertThrows(IllegalArgumentException.class, () -> {
+            paymentOptimizer.calculateMinimumCost(-1);
+        });
+    }
+
+    @Test
+    void shouldRejectAmountExceedingMaximum() {
+        paymentOptimizer.calculateMinimumCost(150);
+        assertThrows(IllegalArgumentException.class, () -> {
+            paymentOptimizer.reconstructPlan(501);
+        });
     }
 
 }

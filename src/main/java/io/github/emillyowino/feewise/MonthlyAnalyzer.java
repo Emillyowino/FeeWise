@@ -37,7 +37,7 @@ public class MonthlyAnalyzer {
         return  map;
     }
 
-    private Map<YearMonth, MonthlyReport> generateReports(Map<YearMonth, List<Transaction>> monthlyTransactions) {
+    private Map<YearMonth, MonthlyReport> generateReports(Map<YearMonth, List<Transaction>> monthlyTransactions, PaymentOptimizer optimizer) {
         Map<YearMonth, MonthlyReport> map = new TreeMap<>();
         // Looping through each month
         for (Map.Entry<YearMonth, List<Transaction>> entry : monthlyTransactions.entrySet()) {
@@ -58,10 +58,9 @@ public class MonthlyAnalyzer {
                 int fee = calculator.calculateFee(transaction.transactionType(), amount);
                 originalFees += fee;
                 if (transactionType == TransactionType.SEND_MONEY) { // We optimize payment for SEND_MONEY (It's the only operation our optimizer currently works on)
-                    PaymentOptimizer optimizer = new PaymentOptimizer(calculator, amount, maximumTransfers, effortCost);
-                    int numberOfTransfers = Math.max(0, optimizer.reconstructPlan().size() - 1);
-                    int individualEffortCost = effortCost * numberOfTransfers; // depends on the number of transfers of an individual transaction and the effortcost the user enters in Main.java
-                    optimizedFees += optimizer.calculateMinimumCost() -  individualEffortCost; // (Combined cost - Individual effort cost)
+                    int additionalTransfers = Math.max(0, optimizer.reconstructPlan(amount).size() - 1);
+                    long individualEffortCost = (long) effortCost * additionalTransfers; // depends on the number of transfers of an individual transaction and the effortcost the user enters in Main.java
+                    optimizedFees += optimizer.calculateMinimumCost(amount) -  individualEffortCost; // (Combined cost - Individual effort cost)
                     totalEffortCost += individualEffortCost;
                 } else {
                     optimizedFees += fee; // Retaining original fee
@@ -74,8 +73,20 @@ public class MonthlyAnalyzer {
     }
 
     public Map<YearMonth, MonthlyReport> analyze(List<Transaction> transactions) {
+        // We want one optimizer shared across all months with the same preferences
+        int maximumAmount = 0; // maximum for SEND_MONEY transactions 
+        for (Transaction transaction : transactions) {
+            if (transaction.transactionType() == TransactionType.SEND_MONEY) {
+                maximumAmount = Math.max(maximumAmount, transaction.amount());
+            }
+        }
+        PaymentOptimizer optimizer = null;
+        if (maximumAmount > 0) { 
+            // We only initialize the optimizer if the dataset(payments the user made) contains SEND_MONEY transactions
+            optimizer = new PaymentOptimizer(calculator, maximumAmount, maximumTransfers, effortCost);
+        }
         Map<YearMonth, List<Transaction>> monthlyGrouping = groupByMonth(transactions);
-        return generateReports(monthlyGrouping);
+        return generateReports(monthlyGrouping, optimizer);
     }
 }
 
