@@ -108,11 +108,11 @@ public class PaymentOptimizerTest {
     void shouldMatchBaselineOptimizer() {
         int[] effortArray = new int[] {0, 1, 3, 10};
         for (int amount = 0; amount <= 1000; amount++) { 
-            for (int transfer = 1; transfer <= 5; transfer++) { 
+            for (int maxTransfers = 1; maxTransfers <= 5; maxTransfers++) { 
                 for (int effort : effortArray) {
-                    BaselinePaymentOptimizer baselineOptimizer = new BaselinePaymentOptimizer(calculator, amount, transfer, effort);
-                    PaymentOptimizer paymentOptimizer = new PaymentOptimizer(calculator, amount, transfer, effort);
-                    assertEquals(baselineOptimizer.calculateMinimumCost(), paymentOptimizer.calculateMinimumCost(), "Baseline optimizer not equal to Payment optimizer for amount:" + amount + " , maximum transfers: " + transfer + " , effort cost: " + effort);
+                    BaselinePaymentOptimizer baselineOptimizer = new BaselinePaymentOptimizer(calculator, amount, maxTransfers, effort);
+                    PaymentOptimizer paymentOptimizer = new PaymentOptimizer(calculator, amount, maxTransfers, effort);
+                    assertEquals(baselineOptimizer.calculateMinimumCost(), paymentOptimizer.calculateMinimumCost(), "Baseline optimizer not equal to Payment optimizer for amount:" + amount + " , maximum transfers: " + maxTransfers + " , effort cost: " + effort);
                 }
             }
         }

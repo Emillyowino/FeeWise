@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
 import java.io.IOException;
+import java.time.YearMonth;
 
 public class Main{
     // main() : Initializes the application and the display menu
@@ -14,8 +15,28 @@ public class Main{
         Map<TransactionType, List<TariffBand>> tariffMap = loader.load("safaricom.csv");
         final FeeCalculator calculator = new FeeCalculator(tariffMap);
         Scanner scanner = new Scanner(System.in);
-        System.out.println("Welcome to FeeWise");
-        analyzeSinglePayment(scanner, calculator);
+        // Displaying the MENU
+        System.out.println("\n========== FEEWISE ==========");
+
+        boolean running = true;
+        while(running) {
+            System.out.println("1. Analyze a single payment");
+            System.out.println("2. Analyze monthly transactions");
+            System.out.println("3. Exit");
+            int selection = readInteger(scanner, "Select an option: (1-3): ", 1, 3);
+            switch (selection) {
+                case 1:
+                    analyzeSinglePayment(scanner, calculator);
+                    break;
+                case 2:
+                    analyzeMonthlyTransactions(scanner, calculator);
+                    break;
+                case 3:
+                    System.out.println("Thank you for using FeeWise!");
+                    running = false;
+                    break;
+            }
+        }
         scanner.close();
     }
 
@@ -121,8 +142,40 @@ public class Main{
     }
 
     // Loads transaction CSV and generate reports
-    private static void analyzeMonthlyTransactions() {
+    private static void analyzeMonthlyTransactions(Scanner scanner, FeeCalculator calculator) throws IOException {
+        TransactionLoader transactionLoader = new TransactionLoader();
+        List<Transaction> transactions = transactionLoader.load("student.csv");
+        // Reading user preferences
+        int effortCost = readInteger(scanner, "Enter the effort cost: ", 0, 1000);
+        int maximumTransfers = readInteger(scanner, "Enter maximum transfers (1-10): ", 1, 10);
+        // Analyzer object 
+        MonthlyAnalyzer analyzer = new MonthlyAnalyzer(calculator, maximumTransfers, effortCost);
+        Map<YearMonth, MonthlyReport> reports = analyzer.analyze(transactions);
 
+        if (reports.isEmpty()) {
+            System.out.println("No transactions found.");
+            return;
+        }
+
+        for (MonthlyReport report : reports.values()) {
+            System.out.println("\n========== MONTHLY REPORT ==========");
+            System.out.printf("%-28s %s%n", "Month:", report.month());
+            System.out.printf("%-28s %,d%n", "Transactions:", report.transactionCount());
+            System.out.printf("%-28s KES %,d%n", "Total transaction value:", report.totalTransactionValue());
+
+            System.out.println("\n---------- FEE ANALYSIS ----------");
+            System.out.printf("%-28s KES %,d%n", "Original fees:", report.originalFees());
+            System.out.printf("%-28s KES %,d%n", "Optimized fees:", report.optimizedFees());
+            System.out.printf("%-28s KES %,d%n", "Total effort cost:", report.totalEffortCost());
+
+            System.out.println("\n---------- SAVINGS ----------");
+            System.out.printf("%-28s KES %,d%n", "Monetary savings:", report.monetarySavings());
+            System.out.printf("%-28s KES %,d%n", "Net benefit:", report.netBenefit());
+            System.out.printf("%-28s KES %,d%n", "Projected annual savings:", report.projectedAnnualSavings());
+
+            System.out.println("\nAnnual projection assumes similar monthly spending.");
+            System.out.println("Simulation only. No transactions have been executed.");
+            System.out.println("====================================\n");
+        }
     }
-
 }
