@@ -4,7 +4,7 @@
 
 FeeWise is a mobile-money fee simulator for people who make frequent payments in Kenya. Compare three months of sample transactions or plan a single transfer. Set a limit on how many transfers you would make and decide what each extra step is worth to you.
 
-[Run the dashboard](prototype/README.md) · [Demo walkthrough](demo-video/README.md) · [Pitch outline](presentation/README.md)
+[Run the dashboard](prototype/README.md) · [Demo walkthrough](demo-video/README.md) · [View presentation](https://docs.google.com/presentation/d/175bcvk_rMmPzZUG01hANrj_N1jWLBqFp/preview)
 
 ## Dashboard preview
 
