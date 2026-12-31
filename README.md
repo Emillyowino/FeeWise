@@ -6,6 +6,16 @@ FeeWise is a mobile-money fee simulator for people who make frequent payments in
 
 [Run the dashboard](prototype/README.md) · [Demo walkthrough](demo-video/README.md) · [Pitch outline](presentation/README.md)
 
+## Dashboard preview
+
+![FeeWise student dashboard](prototype/screenshots/student-dashboard.png)
+
+### Additional previews
+
+- [Small business owner (5 transfers, zero effort cost)](prototype/screenshots/business-dashboard.png)
+- [Salaried professional](prototype/screenshots/professional-dashboard.png)
+- [Mobile dashboard](prototype/screenshots/mobile-dashboard.png)
+
 ## Try KES 250
 
 Under the bundled tariff table, sending KES 250 in one transfer costs KES 7 in fees. At an effort value of KES 3 per extra transfer, the planner compares these options.
