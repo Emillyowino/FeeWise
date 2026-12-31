@@ -1,76 +1,35 @@
-# 🎤 Presentation & Pitch Guide
+# FeeWise · Three-minute pitch outline
 
-> **Goal:** a clean 8-slide deck and a confident 3-minute pitch.
-> Judges decide fast — your first 30 seconds matter more than your last feature.
+Use the eight headings as slides. The supporting notes are for the speaker.
 
----
+## 1 · FeeWise | 10 seconds
 
-## 🧱 The 8-Slide Structure
+Would you make two extra transfers to save KES 7? Introduce Emilly Owino and the mobile-money fee simulator.
 
-Copy this structure into Google Slides or Canva and fill it in.
+## 2 · Small payments add up | 30 seconds
 
-| # | Slide | What goes on it | Time |
-|---|-------|-----------------|------|
-| 1 | Title | Project name, one-line tagline, team name | 10s |
-| 2 | Problem | Who has the problem + why it matters (1 stat or story helps) | 30s |
-| 3 | Solution | What you built, in plain words — no tech jargon yet | 30s |
-| 4 | Demo | Switch to live demo or embedded video | 60s |
-| 5 | How it works | Simple architecture/stack diagram | 20s |
-| 6 | Impact | Who benefits, what changes for them | 15s |
-| 7 | What's next | 2–3 future steps (shows the idea has legs) | 10s |
-| 8 | Team + Thanks | Names, roles, contact / repo QR code | 5s |
+Show the synthetic student overview. Over three months, 216 payments worth KES 55,020 generate KES 1,045 in estimated fees. Explain why someone might prefer fewer transfers.
 
-**Total: ~3 minutes.** Practice once with a timer — everyone runs long the first time.
+## 3 · Put a value on time | 30 seconds
 
----
+Show the two preference controls. Explain how the transfer limit sets a hard cap while the effort value accounts for each extra step.
 
-## 🗣 What to SAY (speaking guide)
+## 4 · Try KES 250 | 60 seconds
 
-**Slide 2 — Problem.** Open with the user, not the tech:
-> "Every student knows this: it's 1 AM, you have 80 pages of notes, and no time to make study materials."
+Set the transfer limit and effort value to 3. Show 100 + 100 + 50. Compare KES 7 of fee savings with KES 1 of net benefit. Lower the transfer limit to 1 and rerun. Restore it to 3 before the next slide.
 
-**Slide 3 — Solution.** One sentence formula:
-> "[Product] helps [who] do [what] by [how]."
+## 5 · How it works | 20 seconds
 
-**Slide 4 — Demo.** Narrate what you click: "I upload my notes… and in 5 seconds we get flashcards." Silence during a demo kills energy.
+Show the flow from tariff CSV to Java optimizer to JSON API to dashboard. Explain the flat fee shortcut and the 20,020 comparisons with the original implementation.
 
-**Slide 6 — Impact.** Numbers beat adjectives: "turns 2 hours of prep into 5 minutes."
+## 6 · Same settings, different results | 15 seconds
 
----
+Show simulated three-month net benefits of KES 336 for a student, 829 for a business and 89 for a professional. These are examples from synthetic profiles.
 
-## 🎨 Design Rules (the boring stuff that wins points)
+## 7 · What's next | 10 seconds
 
-- **Max ~20 words per slide.** Slides support you; they are not the script.
-- One idea per slide. If a slide needs two ideas, make two slides.
-- Big font (24pt+), high contrast, consistent colors.
-- Screenshots > text. Show the product everywhere you can.
-- Spell-check the title slide. (Seriously.)
+Test the dashboard with users, add dated tariff versions and simulate transfer failures.
 
----
+## 8 · Emilly Owino | 5 seconds
 
-## 🧯 Demo Insurance
-
-Live demos break. Protect yourself:
-
-1. Record a backup screen capture of the happy path BEFORE presenting.
-2. Have the app already open and logged in — never start from a cold login screen.
-3. If Wi-Fi dies, narrate over the backup video like nothing happened.
-
----
-
-## ❓ Q&A Prep
-
-Judges usually ask one of these — decide your answers as a team:
-
-- "What was the hardest technical part?"
-- "How is this different from [existing product]?"
-- "Who would pay for this / who's the user?"
-- "What would you build next?"
-
----
-
-## 🛠 Tools
-
-- **Google Slides** — https://docs.google.com/presentation/ (easiest to share)
-- **Canva pitch templates** — https://www.canva.com/presentations/templates/pitch-deck/
-- Set sharing to **"anyone with the link can view"** before submitting!
+Thank the audience and share [FeeWise on GitHub](https://github.com/Emillyowino/FeeWise).

@@ -1,75 +1,27 @@
-# 🎬 Demo Video Guide
+# FeeWise demo walkthrough
 
-> **Goal:** a 2-minute video that makes someone who has never seen your project say "oh, that's cool."
-> Record it BEFORE the deadline hour — rendering and uploading always takes longer than you think.
+Target length is 1 minute 45 seconds. Open the dashboard full screen with the student profile selected, both preferences at 3 and the payment amount set to 250. Record only the browser window. Keep personal tabs and notifications out of view.
 
----
+## 0:00–0:12 · Show the payment planner
 
-## 🎯 The Script (copy, fill, read aloud)
+Would you make two extra transfers to save seven shillings? I'm Emilly Owino, and I built FeeWise to help people weigh that decision.
 
-Total target: **90–120 seconds.**
+## 0:12–0:30 · Scroll to the student overview
 
-| Section | Time | What to say / show |
-|---------|------|--------------------|
-| Hook + intro | 0:00–0:10 | "Hi, we're Team ___ and this is ___ — [one-line pitch]." |
-| Problem | 0:10–0:25 | The pain point, in user terms. One stat or example. |
-| Solution | 0:25–0:45 | What your product does, while showing the home screen. |
-| Live demo | 0:45–1:30 | The happy path: input → action → result. Narrate every click. |
-| Closing | 1:30–1:45 | Impact + what's next + "Thanks for watching!" |
+Think about a student paying for rides, groceries and lunch. Small fees are easy to overlook. Here are three months of simulated transactions. The student makes 216 payments, and the estimated fees add up to 1,045 Kenyan shillings.
 
-**Script-writing tips**
+## 0:30–0:49 · Point to the preferences and fee bars
 
-- Write it word-for-word, then read it out loud twice — cut anything you stumble on.
-- Show the product by 0:30 at the latest. Nobody rewatches a slow intro.
-- Narrate actions: "I upload my notes… and in 5 seconds we get flashcards."
+I can set how many transfers I'm willing to make and what an extra step is worth to me. With up to three transfers and an effort value of three shillings, estimated fees fall to 373. The student saves 672 in fees, with a net benefit of 336 after effort.
 
----
+## 0:49–1:13 · Enter 250 and click Plan payment
 
-## 🎙 Recording
+Let's look at one payment. Sending 250 costs seven shillings in this tariff table. FeeWise finds a split of 100, 100 and 50. All three transfers fall in the free range. Two extra steps are worth six shillings to me, which leaves just one shilling of net benefit.
 
-**Tools (all free):**
+## 1:13–1:30 · Set the transfer limit to 1 and click Update estimates
 
-- **Loom** — easiest, records screen + face bubble, instant link
-- **OBS Studio** — most control, no watermark
-- **Zoom** — start a meeting alone, share screen, record
-- **Screen Studio** (macOS) — prettiest result
+If I only want one transfer, the original payment stays intact. My Java optimizer compares the costs of different plans, and I checked its answers against a slower version across more than twenty thousand test cases.
 
-**Before you hit record:**
+## 1:30–1:45 · Restore the limit to 3 and switch to the business profile
 
-- [ ] Close notifications (Do Not Disturb ON)
-- [ ] Hide bookmarks bar + extra tabs
-- [ ] App pre-loaded with good sample data (no empty states, no lorem ipsum)
-- [ ] Quiet room, mic close to mouth
-- [ ] Do one 15-second test recording and listen to it
-
-**While recording:**
-
-- Move the cursor slowly and deliberately
-- If you mess up, pause 3 seconds and redo the sentence — easy to cut later
-- Energy matters: smile while talking, it's audible
-
----
-
-## ✂️ Editing & Export
-
-- Trim dead air at start/end (CapCut, iMovie, Clipchamp — all free)
-- **Resolution:** 1080p · **Format:** MP4 · **Length:** under 2 minutes
-- Check the audio on the final export — most common fail is silent video
-
----
-
-## ⬆️ Uploading
-
-1. Upload to **YouTube** → visibility **Unlisted** (NOT Private — judges can't open private links)
-2. Watch your own link in an incognito window to confirm it plays
-3. Paste the link in your Devpost submission and in the main README
-
----
-
-## ✅ Final check
-
-- [ ] Under 2 minutes
-- [ ] Audio is clear
-- [ ] Product visible by 0:30
-- [ ] Link works in incognito
-- [ ] Linked on Devpost + README
+A business has a different spending pattern. The same settings now show 1,285 shillings in potential fee savings. These are estimates on synthetic data. FeeWise never moves money. Thanks for watching.

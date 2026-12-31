@@ -1,119 +1,60 @@
-# ⚙️ Prototype Setup Guide
+# Run FeeWise locally
 
-> **Goal:** anyone — a judge, a mentor, a teammate — can clone your project and run it in under 5 minutes.
-> Replace the placeholders below with YOUR project's real steps, then delete anything that doesn't apply.
+Install JDK 21 and Apache Maven. Check that `mvn -v` reports Java 21. The first build needs internet access for dependencies. The sample data is included. No database, API key or account is needed.
 
----
+## Start the dashboard
 
-## 📋 Prerequisites
-
-Tell people exactly what they need installed before starting:
-
-| Tool | Version | Check with | Install |
-|------|---------|-----------|---------|
-| Node.js | 18+ | `node -v` | https://nodejs.org |
-| Python | 3.10+ | `python --version` | https://python.org |
-| Git | any | `git -v` | https://git-scm.com |
-
-*(Keep only the rows your project actually needs.)*
-
----
-
-## 1️⃣ Clone the repository
+Run from a terminal. If you already cloned FeeWise, start at the Maven command from the repository root.
 
 ```bash
-git clone <repository-link>
-cd <project-folder>
+git clone https://github.com/Emillyowino/FeeWise.git
+cd FeeWise
+mvn clean compile dependency:copy-dependencies -DincludeScope=runtime
 ```
 
-## 2️⃣ Install dependencies
-
-**Node projects:**
+Windows, including Git Bash
 
 ```bash
-npm install
+java -cp "target/classes;target/dependency/*" io.github.emillyowino.feewise.FeeWiseServer
 ```
 
-**Python projects:**
+macOS or Linux
 
 ```bash
-pip install -r requirements.txt
+java -cp "target/classes:target/dependency/*" io.github.emillyowino.feewise.FeeWiseServer
 ```
 
-## 3️⃣ Configure environment variables
+Leave that terminal running. Open [FeeWise](http://127.0.0.1:8080/) on the same computer. Press Ctrl+C in the terminal to stop the server.
 
-If your project uses API keys, NEVER commit them. Instead:
+## Three checks
 
-1. Create a file named `.env.example` listing the keys WITHOUT values:
+1. Select University student. Use 3 transfers and effort 3. Click **Update estimates**. Expect KES 672 in fee savings and KES 336 in net benefit across 216 transactions.
+2. Enter 250 and click **Plan payment**. Expect 100 + 100 + 50 and a net benefit of KES 1.
+3. Change the transfer limit to 1 and update estimates. The planner should show one transfer and zero savings.
 
-```
-OPENAI_API_KEY=
-DATABASE_URL=
-```
+## Tests
 
-2. Tell users to copy it and fill in their own values:
+Run `mvn test` from the repository root. The comparison against the quadratic implementation may take a little time.
+
+## Benchmark
+
+Run `mvn test-compile`, then use the command for your platform.
+
+Windows
 
 ```bash
-cp .env.example .env
+java -cp "target/test-classes;target/classes" io.github.emillyowino.feewise.OptimizerBenchmark
 ```
 
-3. Add `.env` to your `.gitignore`.
-
-## 4️⃣ Run the project
-
-**Node:**
+macOS or Linux
 
 ```bash
-npm run dev
+java -cp "target/test-classes:target/classes" io.github.emillyowino.feewise.OptimizerBenchmark
 ```
 
-**Python:**
+## Troubleshooting
 
-```bash
-python main.py
-```
-
-Then open: http://localhost:3000 *(replace with your port)*
-
-## 5️⃣ Try it out
-
-Give a 30-second test path so people see the magic immediately:
-
-1. Open the app
-2. Upload the sample file in `/examples` *(include one!)*
-3. Click "Generate"
-4. See the output
-
----
-
-## 🌐 Can't run it locally? Provide a fallback
-
-Judges may not have time to install things. Always include at least ONE of:
-
-- **Live deployment** — Vercel / Render / Google Cloud link
-- **Screenshots or GIF** — put them in this folder and embed them here
-- **The demo video** — link to it
-
----
-
-## 🆘 Troubleshooting
-
-Add the 2–3 errors your own team hit, e.g.:
-
-- **`command not found: npm`** → Node isn't installed (see Prerequisites)
-- **Port already in use** → stop other apps or change the port in config
-- **Missing API key error** → you skipped step 3 (.env setup)
-
----
-
-## 🧠 Implementation Notes (optional but impressive)
-
-Briefly explain how the pieces fit — judges love a simple architecture story:
-
-```
-[ Frontend (React) ] → [ API (Node/Express) ] → [ OpenAI API ]
-                                ↓
-                        [ Database (Firestore) ]
-```
-
-One or two sentences per box is plenty.
+- If port 8080 is in use, stop the previous FeeWise server or change PORT in FeeWiseServer.java and rebuild.
+- If Gson is missing, repeat the dependency copy command and check the classpath separator for your platform.
+- If the browser shows old content, rerun the build, restart the server and refresh the page.
+- If local setup is unavailable, see the [demo walkthrough](../demo-video/README.md) and the [sample results](../README.md#what-the-dashboard-shows).

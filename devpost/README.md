@@ -1,104 +1,39 @@
-# 🏆 Devpost Submission Guide
+# FeeWise
 
-> **Goal:** by the end of this guide your project is live on Devpost with everything judges need.
-> ⏱ Time needed: ~20 minutes. Do this BEFORE the deadline rush — you can edit until the deadline.
+## Elevator pitch
 
----
-
-## 📍 Step 1 — Get set up on Devpost (5 min)
-
-1. Create an account at https://devpost.com (use the same email you registered with).
-2. Open the hackathon page (link is shared by organizers) and click **"Join hackathon"**.
-3. Every team member should join — Devpost lets you add teammates to a submission.
-
-## 📍 Step 2 — Create your project
-
-1. On the hackathon page click **"Submit a project"** (or My Projects → Create project).
-2. Fill in each section using the template below — write it here first, then copy-paste.
-3. Add your teammates under "Team".
-4. Attach your links: **GitHub repo, demo video, slides**.
-5. Click **Submit**. You can keep editing until the deadline.
-
----
-
-# ✍️ Write-Up Template (fill this in, then copy to Devpost)
-
-## Project Title
-
-Short and memorable. Avoid generic names like "Hackathon Project".
-
-Example: SmartAssist — AI Study Companion
-
-## Elevator Pitch (1–2 sentences)
-
-This appears in the project gallery — make it count.
-
-Formula: **[Product] helps [who] do [what] by [how].**
-
-Example: SmartAssist helps students automatically generate flashcards from lecture notes using AI, reducing study prep time.
+FeeWise shows how mobile-money fees add up and estimates whether splitting a payment is worth the extra steps.
 
 ## Inspiration
 
-What problem made you build this? Who experiences it and why does it matter?
-
-Example: Students spend too much time organizing study materials manually instead of focusing on learning.
+A KES 7 fee can feel small when you pay it once. How much does it add up to across a month of rides, lunches and errands? I wanted to answer that question while accounting for the time it takes to make extra transfers.
 
 ## What it does
 
-2–4 sentences. Focus on what a USER experiences, not the tech.
+Choose a student, small business or professional profile to compare three months of synthetic payments. Set a transfer limit and a value for your time. Then try a single payment to see the proposed amounts, fee savings and net benefit.
 
-Example: Upload your lecture notes and SmartAssist instantly turns them into structured flashcards you can review, share, and export.
+## How I built it
 
-## How we built it
+I built the calculation engine in Java 21. It uses binary search for fee lookups and dynamic programming to choose transfers. Java HttpServer exposes the monthly analysis and payment planner as JSON endpoints. The browser dashboard uses HTML, CSS and JavaScript. I used AI assistance for review, web integration, frontend implementation, synthetic data and documentation.
 
-List your stack — Devpost also asks for "Built With" tags, so keep this handy:
+## Challenges
 
-- **Frontend:** e.g. React, Flutter, Streamlit
-- **Backend:** e.g. Node.js, Python, Firebase
-- **Database:** e.g. Firestore, PostgreSQL, MongoDB
-- **APIs:** e.g. OpenAI, Google Cloud, Firebase Auth
-- **Cloud / Deployment:** e.g. Google Cloud, Vercel, Render
+Trying every possible split became expensive as amounts grew. Within a flat fee band, I could choose the largest feasible first transfer because the fee stayed the same and the remaining amount decreased. I retained the original algorithm to test that shortcut.
 
-## Challenges we ran into
+## Accomplishments
 
-Judges love honesty here — a real obstacle + how you handled it.
+The two implementations agreed on minimum costs across 20,020 test combinations. For KES 10,000, the optimized version took a median 3.15 ms versus 448.77 ms in a local benchmark. In the synthetic student profile, estimated fees fell from KES 1,045 to KES 373 over three months. After accounting for effort, the simulated benefit was KES 336.
 
-Example: Authentication integration and database synchronization.
+## What I learned
 
-## Accomplishments that we're proud of
-
-Example: Successfully deployed a working AI-powered prototype in under 12 hours.
-
-## What we learned
-
-Example: Working with APIs in real-time applications and dividing work under time pressure.
+Two extra steps can turn KES 7 of fee savings into KES 1 of net benefit. Showing both numbers makes it easier to decide whether the extra effort is worthwhile.
 
 ## What's next
 
-Example: Add mobile support, collaboration features, and export integrations.
+I want to test the interface with mobile-money users, version the tariff data and model what happens when a transfer fails. FeeWise currently simulates payments using sample data. It sends no money.
 
----
+## Built with
 
-# 🔗 Required Links Checklist
+Java 21, Maven, JUnit 5, Gson, Java HttpServer, HTML, CSS, JavaScript, CSV
 
-- [ ] **GitHub repository** (public! test in incognito)
-- [ ] **Demo video** (YouTube link — unlisted is fine, private is NOT)
-- [ ] **Slides** (set sharing to "anyone with the link can view")
-- [ ] **Live demo URL** (if deployed)
-- [ ] At least one **screenshot/image** uploaded to the gallery (projects with images get noticed)
-
----
-
-# 💡 Tips for a Winning Devpost
-
-- **Write for a tired judge.** They read dozens of these — short paragraphs, clear headers, no jargon.
-- **Lead with the problem.** If the problem is believable, the solution is interesting.
-- **Show, don't claim.** "Cut prep time from 2 hours to 5 minutes" beats "very efficient".
-- **Don't leave sections empty.** A short honest sentence is better than nothing.
-
-# ⚠️ Common Mistakes (instant point-losers)
-
-- Private repo or broken video link 🔒
-- Submitting at 11:59 — Devpost gets slow at deadline; submit a draft early, edit after
-- Tagline that says nothing ("A cool app built at a hackathon")
-- Forgetting to actually click **Submit** (a saved draft is not a submission!)
+[GitHub repository](https://github.com/Emillyowino/FeeWise)
